@@ -106,13 +106,11 @@ const About: React.FC = () => {
         <div
           className={`about-image-wrap relative group order-1 lg:order-2 ${isVisible ? "is-visible" : ""}`}
         >
-          <div className="absolute -inset-4 bg-zinc-800 opacity-20 group-hover:opacity-30 transition-opacity duration-500 rounded-sm" />
-
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm shadow-2xl bg-zinc-900 border border-zinc-800">
             <img
-              src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=1200"
+              src="/images/PORSHE.webp"
               alt="Premium car detailing excellence"
-              className="about-image-img w-full h-full object-cover grayscale"
+              className="about-image-img w-full h-full object-cover"
             />
           </div>
 

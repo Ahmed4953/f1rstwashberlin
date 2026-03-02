@@ -8,7 +8,7 @@ const images = [
   "/images/ferari.webp",
   "/images/lambo.webp",
   "/images/PORSHE.webp",
-  "/images/rolls.webp",
+  "/images/mercedes.webp",
 ];
 
 const Gallery: React.FC = () => {

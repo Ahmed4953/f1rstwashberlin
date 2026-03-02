@@ -10,6 +10,8 @@ import Gallery from './components/Gallery';
 import Reviews from './components/Reviews';
 import Location from './components/Location';
 import Booking from './components/Booking';
+import AboutPage from './components/AboutPage';
+import PriceListPage from './components/PriceListPage';
 import Admin from './src/pages/Admin';
 import { LanguageProvider } from './context/LanguageContext';
 
@@ -46,6 +48,8 @@ const AppContent: React.FC = () => {
           }
         />
         <Route path="/book" element={<Booking />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/prices" element={<PriceListPage />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

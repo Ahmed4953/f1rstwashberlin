@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Linkedin, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -14,13 +15,29 @@ const Footer: React.FC = () => {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-8">
               <img 
-                src="https://raw.githubusercontent.com/stackblitz/stackblitz-images/main/f1rstwash-logo.png" 
+                src="/images/logonew.png" 
                 alt="F1RSTWASH EXCLUSIVE" 
-                className="h-12 w-auto"
+                className="h-16 w-auto"
               />
             </div>
             <p className="text-zinc-500 max-w-sm mb-8">
               {t('footer.desc')}
+            </p>
+            <a
+              href="/images/business%20card.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mb-8 rounded-lg border border-zinc-800 overflow-hidden hover:border-zinc-600 transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 focus:ring-offset-black"
+              aria-label={t('footer.businessCard')}
+            >
+              <img
+                src="/images/business%20card.png"
+                alt="F1RST-WASH Berlin business card"
+                className="h-auto w-full max-w-[300px] object-contain"
+              />
+            </a>
+            <p className="text-zinc-500 text-xs mb-6">
+              {t('footer.viewFullSize')}
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 border border-zinc-800 flex items-center justify-center hover:bg-white hover:text-black transition-all">
@@ -39,7 +56,7 @@ const Footer: React.FC = () => {
             <h6 className="font-heading font-black italic uppercase text-xs tracking-widest mb-8">{t('footer.nav')}</h6>
             <ul className="space-y-4 text-zinc-500 text-sm">
               <li><a href="#services" className="hover:text-white transition-colors">{t('nav.services')}</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">{t('nav.about')}</a></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">{t('nav.about')}</Link></li>
               <li><a href="#gallery" className="hover:text-white transition-colors">{t('nav.gallery')}</a></li>
               <li><a href="#location" className="hover:text-white transition-colors">{t('nav.location')}</a></li>
             </ul>

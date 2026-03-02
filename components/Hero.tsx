@@ -31,9 +31,9 @@ const Hero: React.FC = () => {
 
       {/* Main Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 text-center pt-32">
-        <h1 className="font-heading text-6xl md:text-8xl lg:text-9xl font-black uppercase italic tracking-tighter leading-none mb-12 select-none flex flex-col items-center gap-2">
+        <h1 className="font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black uppercase italic tracking-tighter leading-none mb-12 select-none flex flex-col items-center gap-2">
           
-          {/* Top Line: Exzellenz - Glides in from the Left */}
+          {/* Top Line: F1RSTWASH Exclusive - Glides in from the Left */}
           <div className="overflow-visible px-12 py-2">
             <span 
               className={`block text-white transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -44,10 +44,10 @@ const Hero: React.FC = () => {
             </span>
           </div>
           
-          {/* Bottom Line: Im Detail - Glides in from the Right */}
+          {/* Bottom Line: in detail / im Detail - Glides in from the Right (brand color) */}
           <div className="overflow-visible px-12 py-2">
             <span 
-              className={`block text-zinc-300 text-3xl md:text-5xl lg:text-6xl transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-75 ${
+              className={`block text-white text-2xl sm:text-3xl md:text-5xl lg:text-6xl transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-75 ${
                 isLoaded ? 'translate-x-0 opacity-100' : 'translate-x-32 opacity-0'
               }`}
             >
