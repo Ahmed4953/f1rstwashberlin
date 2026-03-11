@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 
 const DURATION_MS = 3000;
@@ -58,28 +59,58 @@ const About: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
         <div className="order-2 lg:order-1">
-          <h2
-            className={`about-reveal about-reveal-delay-1 text-zinc-700 font-heading text-sm uppercase tracking-[0.4em] mb-4 ${isVisible ? "is-visible" : ""}`}
+          <p
+            className={`text-zinc-600 font-heading text-[10px] uppercase tracking-[0.4em] mb-6 ${isVisible ? "opacity-100" : "opacity-0"}`}
+            style={{ transition: "opacity 0.5s ease" }}
           >
             {t("about.label")}
-          </h2>
-          <h3
-            className={`about-reveal about-reveal-delay-2 text-4xl md:text-5xl font-black uppercase italic leading-tight mb-8 ${isVisible ? "is-visible" : ""}`}
-          >
-            {t("about.title")}
-          </h3>
-          <p
-            className={`about-reveal about-reveal-delay-3 text-zinc-400 text-lg leading-relaxed mb-6 ${isVisible ? "is-visible" : ""}`}
-          >
-            {t("about.p1")}
-          </p>
-          <p
-            className={`about-reveal about-reveal-delay-4 text-zinc-400 text-lg leading-relaxed mb-10 ${isVisible ? "is-visible" : ""}`}
-          >
-            {t("about.p2")}
           </p>
 
-          <div className="grid grid-cols-2 gap-8 border-t border-zinc-800 pt-10">
+          {/* Editorial block — same style as Services page */}
+          <motion.div
+            className="relative max-w-xl"
+            initial="hidden"
+            animate={isVisible ? "visible" : "hidden"}
+            variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+          >
+            <div className="relative pl-8 md:pl-10 py-2">
+              <motion.h3
+                className="font-heading font-black italic text-3xl md:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1]"
+                variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}
+                transition={{ duration: 0.5 }}
+              >
+                {t("about.blockLine1")}{" "}
+                <span className="text-white">
+                  {t("about.blockLine2")}
+                </span>
+              </motion.h3>
+              <motion.p
+                className="mt-6 text-zinc-400 text-lg leading-relaxed"
+                variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+                transition={{ duration: 0.5 }}
+              >
+                {t("about.p1")}
+              </motion.p>
+              <motion.p
+                className="mt-4 text-zinc-400 text-lg leading-relaxed"
+                variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+                transition={{ duration: 0.5 }}
+              >
+                {t("about.p2")}
+              </motion.p>
+            </div>
+            <motion.div
+              className="absolute left-0 top-0 bottom-0 w-px rounded-full bg-gradient-to-b from-white/80 via-white/20 to-white/80"
+              style={{ transformOrigin: "top" }}
+              variants={{ hidden: { scaleY: 0 }, visible: { scaleY: 1 } }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            />
+          </motion.div>
+
+          <div
+            className={`grid grid-cols-2 gap-8 border-t border-zinc-800 pt-10 mt-10 ${isVisible ? "opacity-100" : "opacity-0"}`}
+            style={{ transition: "opacity 0.6s ease 0.4s" }}
+          >
             <div
               className={`about-reveal about-reveal-delay-5 ${isVisible ? "is-visible" : ""}`}
             >
@@ -108,17 +139,19 @@ const About: React.FC = () => {
         >
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm shadow-2xl bg-zinc-900 border border-zinc-800">
             <img
-              src="/images/PORSHE.webp"
+              src="/images/porsche2.jpeg"
               alt="Premium car detailing excellence"
               className="about-image-img w-full h-full object-cover"
+              fetchPriority="high"
+              decoding="async"
             />
-          </div>
-
-          <div className="about-quote-box absolute bottom-6 -left-6 md:bottom-12 md:-left-12 bg-white p-6 md:p-10 max-w-[200px] md:max-w-[280px] shadow-[20px_20px_60px_rgba(0,0,0,0.5)] transform transition-transform duration-500 group-hover:-translate-y-2">
-            <p className="text-black font-black italic uppercase tracking-tighter leading-[0.9] text-2xl md:text-4xl text-left">
-              {t("about.quote")}
-            </p>
-            <div className="w-8 h-1 bg-black mt-4" />
+            {/* Quote as sleek bottom strip — photo stays visible, quote feels premium */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent pt-12 pb-5 px-5 md:px-6 border-t border-white/10">
+              <p className="font-heading font-black italic uppercase tracking-tighter text-lg md:text-xl text-white/95 leading-tight drop-shadow-sm">
+                {t("about.quote")}
+              </p>
+              <div className="w-10 h-0.5 bg-white/40 mt-3 rounded-full" />
+            </div>
           </div>
         </div>
       </div>

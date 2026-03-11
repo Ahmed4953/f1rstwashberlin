@@ -108,6 +108,13 @@ const Navbar: React.FC<NavbarProps> = ({ isScrolled }) => {
           </div>
           <nav className="flex flex-col p-6 gap-1">
             <Link
+              to="/services"
+              onClick={closeCatalog}
+              className="py-4 px-4 rounded-lg text-left font-heading font-black uppercase tracking-wider text-white hover:bg-zinc-800/50 transition-colors"
+            >
+              {t('nav.services')}
+            </Link>
+            <Link
               to="/about"
               onClick={closeCatalog}
               className="py-4 px-4 rounded-lg text-left font-heading font-black uppercase tracking-wider text-white hover:bg-zinc-800/50 transition-colors"

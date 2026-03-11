@@ -3,12 +3,12 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 const images = [
-  "/images/audi.webp",
-  "/images/BMW.webp",
-  "/images/ferari.webp",
-  "/images/lambo.webp",
-  "/images/PORSHE.webp",
-  "/images/mercedes.webp",
+  '/images/gwagon.jpg',
+  '/images/lambo2.jpg',
+  '/images/ferari.jpg',
+  '/images/fr.jpg',
+  '/images/back.jpg',
+  '/images/audii.jpg',
 ];
 
 const Gallery: React.FC = () => {
@@ -31,11 +31,13 @@ const Gallery: React.FC = () => {
               key={idx} 
               className="aspect-[3/4] overflow-hidden group relative bg-zinc-900 border border-zinc-900 shadow-2xl"
             >
-              {/* Image with subtle zoom and grayscale to color transition */}
-              <img 
-                src={img} 
-                alt={`Premium detailing results ${idx}`} 
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1500ms] ease-out"
+              <img
+                src={img}
+                alt={`Premium detailing results ${idx + 1}`}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-[1500ms] ease-out"
+                fetchPriority={idx < 3 ? 'high' : undefined}
+                decoding="async"
+                loading={idx < 3 ? 'eager' : 'lazy'}
               />
               
               {/* Premium Overlay Hud - Details button removed */}

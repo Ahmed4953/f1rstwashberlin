@@ -12,6 +12,7 @@ import Location from './components/Location';
 import Booking from './components/Booking';
 import AboutPage from './components/AboutPage';
 import PriceListPage from './components/PriceListPage';
+import ServicesPage from './components/ServicesPage';
 import Admin from './src/pages/Admin';
 import { LanguageProvider } from './context/LanguageContext';
 
@@ -19,6 +20,10 @@ const AppContent: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const isAdmin = location.pathname === '/admin';
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,6 +55,7 @@ const AppContent: React.FC = () => {
         <Route path="/book" element={<Booking />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/prices" element={<PriceListPage />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
